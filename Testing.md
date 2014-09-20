@@ -9,7 +9,7 @@ make check
 The automated tests are currently only intended to run on a system that can run a bash shell.
 
 ## Test files
-**Note that no test files are provided by the project.*(
+**Note that no test files are provided by the project.**
 
 If you have your own test files the automated tests expect the files to be stored in sub directories of:
 ```
