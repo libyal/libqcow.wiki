@@ -11,7 +11,7 @@ To build qcowmount see [Building](https://github.com/libyal/libqcow/wiki/Buildin
 # Mounting
 To mount a QCOW image:
 ```
-qcowmount image.qcow2 /mnt/qcowimage/
+qcowmountNone image.qcow2 /mnt/qcowimage/
 ```
 
 This will expose a device file that provides the RAW storage media data contained in the QCOW image.
@@ -43,13 +43,13 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the qcowmount -X option:
 ```
-qcowmount -X allow_root image.qcow2 /mnt/qcowimage/
+qcowmount -X allow_rootNone image.qcow2 /mnt/qcowimage/
 ```
 
 ## Windows
 To mount a QCOW image on Windows:
 ```
-qcowmount image.qcow2 x:
+qcowmountNone image.qcow2 x:
 ```
 
 At the moment the qcowmount keeps a hold on the console.

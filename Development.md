@@ -18,9 +18,9 @@ qcow_file.open("image.qcow2")
 qcow_file.close()
 ```
 
-Note that the explicit call to close is not required.
+**Note that the explicit call to close is not required.**
 
-## Open file-like object
+## Open file using a file-like object
 ```
 import pyqcow
 
@@ -33,7 +33,7 @@ qcow_file.open_file_object(file_object)
 qcow_file.close()
 ```
 
-Note that the explicit call to close is not required.
+**Note that the explicit call to close is not required.**
 
 ## Combining pyqcow with pytsk3
 ```
@@ -66,3 +66,4 @@ import pyqcow
 help(pyqcow)
 help(pyqcow.file)
 ```
+

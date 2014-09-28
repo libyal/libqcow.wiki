@@ -488,8 +488,10 @@ sh msvscpp/scripts/vs2010_x64.sh
 
 To build libqcow using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt-get install build-essential debhelper fakeroot autotools-dev zlib1g-dev libssl-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev
+sudo apt-get install build-essential debhelper fakeroot autotools-dev zlib1g-dev libssl-dev libfuse-dev python-dev
 ```
+
+If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
 
 To build the Debian packages change into the source directory and run:
 ```
@@ -513,7 +515,7 @@ sudo dpkg -i libqcow_<version>-1_<arch>.deb
 # Using RedHat package tools (RPM)
 To build libqcow using the RedHat package tools make sure you have the following packages installed:
 ```
-yum install rpm-build zlib-devel openssl-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel
+yum install rpm-build zlib-devel openssl-devel fuse-devel python-devel
 ```
 
 To build:
