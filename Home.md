@@ -1,5 +1,9 @@
 libqcow is a library to access the QEMU Copy-On-Write (QCOW) image format.
 
+Project information:
+* Status: alpha
+* Licence: LGPLv3+
+
 Read-only supported QCOW formats:
 * version 1
 * version 2
@@ -15,13 +19,14 @@ QCOW format features not supported at the moment:
 Work in progress:
 * Python bindings
 * Dokan library support
+* Thread-safety in file API functions
 
 Planned:
 * QCOW version 3 support
-* Multi-threading support
 * Python 3 support
 
 For more information see:
 * [How to build from source](https://github.com/libyal/libqcow/wiki/Building)
-* [Downloads](https://googledrive.com/host/0B3fBvzttpiiSSzlxcHFxRC0zYTA/)
+* [Downloads](https://github.com/libyal/libqcow/releases)
+* [Documentation](https://googledrive.com/host/0B3fBvzttpiiSSzlxcHFxRC0zYTA/)
 
