@@ -23,7 +23,6 @@ Work in progress:
 * Thread-safety in file API functions
 
 Planned:
-* QCOW version 3 support
 * Python 3 support
 
 For more information see:
