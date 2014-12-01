@@ -7,6 +7,7 @@ Project information:
 Read-only supported QCOW formats:
 * version 1
 * version 2
+* version 3 (as of version 20141201)
 
 Supported QCOW format features:
 * compression
