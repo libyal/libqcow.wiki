@@ -59,7 +59,7 @@ class qcow_Img_Info(pytsk3.Img_Info):
 
 qcow_file = pyqcow.file()
 
-qcow_file.open("image.qcow2", "r")
+qcow_file.open("image.qcow2")
 
 img_info = qcow_Img_Info(qcow_file)
 
