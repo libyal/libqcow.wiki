@@ -40,23 +40,30 @@ qcow_file.close()
 import pyqcow
 import pytsk3
 
-class Qcow_Img_Info(pytsk3.Img_Info):
-  def __init__(self, filename):
-    self.qcow_file = pyqcow.file()
-    self.qcow_file.open(filename)
-    super(Qcow_Img_Info, self).__init__()
+class qcow_Img_Info(pytsk3.Img_Info):
+  def __init__(self, qcow_file):
+    self._qcow_file = qcow_file
+    super(qcow_Img_Info, self).__init__(
+        url='', type=pytsk3.TSK_IMG_TYPE_EXTERNAL)
+
+  def close(self):
+    self._qcow_file.close()
 
   def read(self, offset, size):
-    self.qcow_file.seek(offset)
-    return self.qcow_file.read(size)
+    self._qcow_file.seek(offset)
+    return self._qcow_file.read(size)
 
   def get_size(self):
-    return self.qcow_file.get_media_size()
+    return self._qcow_file.get_media_size()
 
 
-img = Qcow_Img_Info("image.qcow2")
+qcow_file = pyqcow.file()
 
-fsi = pytsk3.FS_Info(img, offset=63*512)
+qcow_file.open("image.qcow2")
+
+img_info = qcow_Img_Info(qcow_file)
+
+fs_info = pytsk3.FS_Info(img_info, offset=63 * 512)
 ```
 
 ## Also see
