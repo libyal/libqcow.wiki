@@ -2,6 +2,7 @@
 To mount a QCOW image you can use qcowmount.
 
 There is support for the following back-ends:
+
 * Dokan library
 * fuse
 * OSXFuse
