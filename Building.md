@@ -1,25 +1,29 @@
+# Read first
+GitHub will offer you the download options "Source code (zip)" and "Source code (tar.gz)". These are copies of the source, as-is, in the git repository and not suited for distribution. Instead it is highly recommend to use the provided [source distribution package](Building#source-distribution-package), which contains all the necessary dependencies.
+
 # Introduction
 The libqcow source code can be build with different compilers:
 
-* Using GNU Compiler Collection (GCC)
-  * Using Cygwin
-* Using Minimalist GNU for Windows (MinGW)
-* Using Microsoft Visual Studio
+* [Using GNU Compiler Collection (GCC)](Building#using-gnu-compiler-collection-gcc)
+  * [Using Cygwin](Building#cygwin)
+* [Using Minimalist GNU for Windows (MinGW)](Building#using-minimalist-gnu-for-windows-mingw)
+* [Using Microsoft Visual Studio](Building#using-microsoft-visual-studio)
 
 Or directly packaged with different package managers:
 
-* Using Debian package tools (DEB)
-* Using RedHat package tools (RPM)
-* Using Mac OS X pkgbuild
+* [Using Debian package tools (DEB)](Building#using-debian-package-tools-deb)
+* [Using RedHat package tools (RPM)](Building#using-redhat-package-tools-rpm)
+* [Using Mac OS X pkgbuild](Building#using-mac-os-x-pkgbuild)
+* [Using setup.py](Building#using-setuppy)
 
 # Getting the source
-## Source package
-To retrieve the source package go to the [downloads](https://github.com/libyal/libqcow/releases) page and download the file named:
+## Source distribution package
+To retrieve the source distribution package go to the [downloads](https://github.com/libyal/libqcow/releases) page and download the file named:
 ```
 libqcow-alpha-<version>.tar.gz
 ```
 
-To extract the source package run:
+To extract the source distribution package run:
 ```
 tar xfv libqcow-alpha-<version>.tar.gz
 ```
@@ -32,7 +36,7 @@ libqcow-<version>
 ## Git
 **Note that the git repository holds the development version of the source code.**
 
-**If you are not developing it is recommended that you download a source package instead.**
+**If you are not developing it is recommended that you download a source distribution package instead.**
 
 To retrieve the source from the git repository make sure to install:
 
@@ -55,12 +59,29 @@ cd libqcow/
 
 The source from the git repository will not work without synchronizing the library dependencies "./synclibs.sh" and having the autotools generate the necessary files "./autogen.sh".
 
+### Debian/Ubuntu
+On Debian based Linux distributions such as Ubuntu install the following packages:
+```
+sudo apt install autoconf automake autopoint libtool pkg-config
+```
+
 ### Mac OS X
 On Mac OS X the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
 Install the following packages:
 ```
 sudo port install autoconf automake gettext libtool pkgconfig
 ```
+
+### Microsoft Visual Studio
+Since Microsoft Visual Studio does not come with a Unix shell or equivalent you'll need to use the Windows PowerShell scripts instead:
+```
+git clone https://github.com/libyal/libqcow.git
+cd libqcow\
+.\synclibs.ps1
+.\autogen.ps1
+```
+
+Check "appveyor.yml" to make sure there are additional PowerShell scripts you need to run.
 
 # Using GNU Compiler Collection (GCC)
 
@@ -398,8 +419,8 @@ Add the following definitions:
 ```
 
 ## zlib
-Download the latest zlib source package including from the zlib project site: http://www.gzip.org/zlib/.
-Extract the contents of the zlib source package to the directory containing the libqcow-```<version>``` directory.
+Download the latest zlib source distribution package including from the zlib project site: http://www.gzip.org/zlib/.
+Extract the contents of the zlib source distribution package to the directory containing the libqcow-```<version>``` directory.
 Normally the extracted zlib source directory will have a version number e.g. zlib-1.2.8, to remain version independent rename the directory to zlib.
 
 ## Dokan library
@@ -510,22 +531,22 @@ Configuration Properties -> General -> Platform Toolset
 
 Into "Windows7.1SDK"
 
-If you've Cygwin installed on your Visual Studio build machine you can try
-running one of the following scripts to add the x64 settings for you:
+If you've Python installed on your Visual Studio build machine you can try
+running [msvscpp-convert](https://github.com/libyal/libyal/wiki/msvscpp-convert)
+to convert the Visual Studio 2008 solution files to 2010 format and add the x64
+settings for you.
+
 ```
-sh msvscpp/scripts/vs2008_x64.sh
+msvscpp-convert.py --to 2010 msvscpp\libcstring.sln
 ```
 
-Make sure to convert the solution first from 2008 to 2010.
-```
-sh msvscpp/scripts/vs2010_x64.sh
-```
-
+This will create a subdirectory named vs2010 which contains the Visual Studio
+2010 solution files.
 # Using Debian package tools (DEB)
 
 To build libqcow using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt-get install build-essential debhelper fakeroot autotools-dev zlib1g-dev libssl-dev libfuse-dev python-dev
+sudo apt-get install build-essential debhelper fakeroot autotools-dev zlib1g-dev libssl-dev libfuse-dev python-all-dev python3-all-dev
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -541,6 +562,7 @@ This will create the following files in the parent directory:
 libqcow_<version>-1_<arch>.deb
 libqcow-dev_<version>-1_<arch>.deb
 libqcow-python_<version>-1_<arch>.deb
+libqcow-python3_<version>-1_<arch>.deb
 libqcow-tools_<version>-1_<arch>.deb
 ```
 
@@ -552,7 +574,7 @@ sudo dpkg -i libqcow_<version>-1_<arch>.deb
 # Using RedHat package tools (RPM)
 To build libqcow using the RedHat package tools make sure you have the following packages installed:
 ```
-yum install rpm-build zlib-devel openssl-devel fuse-devel python-devel
+yum install rpm-build zlib-devel openssl-devel fuse-devel python-devel python3-devel
 ```
 
 To build:
@@ -566,6 +588,7 @@ This will create the following files in the rpmbuild directory:
 ~/rpmbuild/RPMS/<arch>/libqcow-<version>-1.<arch>.rpm
 ~/rpmbuild/RPMS/<arch>/libqcow-devel-<version>-1.<arch>.rpm
 ~/rpmbuild/RPMS/<arch>/libqcow-python-<version>-1.<arch>.rpm
+~/rpmbuild/RPMS/<arch>/libqcow-python3-<version>-1.<arch>.rpm
 ~/rpmbuild/RPMS/<arch>/libqcow-tools-<version>-1.<arch>.rpm
 ~/rpmbuild/SRPMS/libqcow-<version>-1.src.rpm
 ```
@@ -575,12 +598,12 @@ To install, e.g. the library:
 sudo rpm -ivh libqcow-<version>-1.<arch>.rpm
 ```
 
-# Mac OS X package
+# Using Mac OS X pkgbuild
 pkgbuild can be used to create a Mac OS X package.
 
 The following instructions show how to build libqcow.pkg and libqcow.dmg from the command line.
 
-First build libqcow with Python-bindings:
+First build libqcow:
 ```
 ./configure --prefix=/usr --enable-python --with-pyprefix
 make
@@ -594,7 +617,7 @@ make install DESTDIR=$PWD/tmp
 This will make sure that library paths in the dylib file is set correctly for distribution.
 This is not the case when you use:
 ```
-./configure --prefix=$PWD/tmp
+./configure --prefix=$PWD/tmp --enable-python --with-pyprefix
 ```
 
 You can check the library paths in the dylib by running:
@@ -621,5 +644,18 @@ pkgbuild --root $PWD/tmp --identifier com.github.libyal.libqcow --version <versi
 To create a distributable disk image:
 ```
 hdiutil create ../libqcow-<version>.dmg -srcfolder ../libqcow-<version>.pkg -fs HFS+
+```
+
+# Using setup.py
+setup.py can be used to create a Python-binding only build.
+
+```
+python setup.py build
+sudo python setup.py install
+```
+
+For more details see:
+```
+python setup.py --help
 ```
 
