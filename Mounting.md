@@ -1,5 +1,5 @@
 # Introduction
-To mount a QCOW image you can use qcowmount.
+To mount a QEMU Copy-On-Write (QCOW) image file you can use qcowmount.
 
 There is support for the following back-ends:
 
@@ -12,12 +12,12 @@ To build qcowmount see [Building](https://github.com/libyal/libqcow/wiki/Buildin
 # Mounting
 To mount a QCOW image:
 ```
-qcowmount image.qcow2 /mnt/qcowimage/
+qcowmount image.qcow2 /mnt/fuse
 ```
 
 This will expose a device file that provides the RAW storage media data contained in the QCOW image.
 ```
-/mnt/qcowimage/qcow1
+/mnt/fuse/qcow1
 ```
 
 If you get the error:
@@ -28,7 +28,21 @@ No sub system to mount QCOW.
 That means fuse was not detected when building the qcowtools, check if you have fuse-dev installed and if ./configure is able to detect it.
 The last part of the ./configure output shows you this in an overview.
 
-## Why is /mnt/qcowimage/ not accessible as root
+If your operating system supports loop devices, such as Linux, mount can be used
+to mount the device file as a loop device:
+```
+mount -o loop,ro,offset=${OFFSET} /mnt/fuse/qcow1 /mnt/file_system
+```
+
+Make sure to define ${OFFSET} to contan the byte offset, relative to the start
+of the device file, of the start of the file system.
+
+On Mac OS hdiutil can be used to mount the device file:
+```
+hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount /mnt/fuse/qcow1
+```
+
+## Why is /mnt/fuse not accessible as root
 By default fuse prevents root access to the mount point when a QCOW image is mounted.
 To enable this functionality first check the fuse documentation.
 
@@ -44,7 +58,7 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the qcowmount -X option:
 ```
-qcowmount -X allow_root image.qcow2 /mnt/qcowimage/
+qcowmount -X allow_root image.qcow2 /mnt/fuse
 ```
 
 ## Windows
@@ -61,14 +75,14 @@ X:\QCOW1
 ```
 
 # Unmounting
-You can unmount /mnt/qcowimage/ using umount:
+You can unmount /mnt/fuse using umount:
 ```
-umount /mnt/qcowimage/
+umount /mnt/fuse
 ```
 
 Or fusermount:
 ```
-fusermount -u /mnt/qcowimage/
+fusermount -u /mnt/fuse
 ```
 
 ## Windows
