@@ -9,26 +9,27 @@ Read-only supported QCOW formats:
 
 * version 1
 * version 2
-* version 3 (as of version 20141201)
+* version 3
 
 Supported QCOW format features:
 
-* compression
-* encryption
+* zlib (DEFLATE) compression
+* AES-CBC 128-bit encryption
+* backing file (differential image)
 
 Unsupported QCOW format features:
 
-* backing file-based snapshots
+* LUKS encryption
+* data file
 * in-image snapshots
 
 Work in progress:
 
-* Dokan library support
 * Thread-safety in file API functions
 
 For more information see:
 
 * [How to build from source](https://github.com/libyal/libqcow/wiki/Building)
 * [Downloads](https://github.com/libyal/libqcow/releases)
-* [Documentation](https://github.com/libyal/libqcow/tree/master/documentation)
+* [Documentation](https://github.com/libyal/libqcow/tree/main/documentation)
 
